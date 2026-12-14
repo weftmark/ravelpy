@@ -4,11 +4,14 @@ name: Dependabot auto-merge
 # merges only after the checks required by the main-protect ruleset pass; majors
 # are left for a human.
 #
-# pull_request_target runs this file from main with a write-scoped token. It is
-# safe here because no step checks out or runs code from the PR: it reads
+# Triggered by pull_request, not pull_request_target: GitHub now blocks
+# pull_request_target on public repos by default (startup_failure). Dependabot
+# PRs come from branches in this repo, and on Dependabot-triggered pull_request
+# runs GITHUB_TOKEN is read-only unless the job raises it with `permissions:`,
+# as done below. No step checks out or runs code from the PR: it reads
 # Dependabot's metadata (fetch-metadata also verifies the commits are signed by
 # Dependabot) and calls the GitHub API.
-on: pull_request_target
+on: pull_request
 
 permissions: {}
 
